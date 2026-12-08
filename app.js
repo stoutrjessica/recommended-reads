@@ -11,7 +11,8 @@
     "Building Strong Readers",
     "All themes"
   ];
-  var COVER_COLORS = ["#1f4e79", "#e8743b", "#2e7d32", "#7b3f99", "#c0392b", "#00838f"];
+  var COVER_COLORS = ["#968FC1", "#F8BA16", "#44439B", "#000000", "#A0DBE9"];
+  var COVER_INK = { "#968FC1": "#000", "#F8BA16": "#000", "#44439B": "#fff", "#000000": "#fff", "#A0DBE9": "#000" };
   var state = { books: [], lists: [], age: "", lang: "", q: "" };
 
   // ---------- helpers ----------
@@ -124,7 +125,7 @@
   function coverHTML(b, cls) {
     var color = COVER_COLORS[hash(b.title) % COVER_COLORS.length];
     var mini = cls === "mini";
-    var fallback = '<div class="' + (mini ? "mini" : "cover-fallback") + '" style="background:' + color + '" aria-hidden="true"' +
+    var fallback = '<div class="' + (mini ? "mini" : "cover-fallback") + '" style="background:' + color + ';color:' + COVER_INK[color] + '" aria-hidden="true"' +
       ' data-lookup-title="' + esc(b.title) + '" data-lookup-author="' + esc(b.author) + '" data-cls="' + (mini ? "mini" : "cover") + '">' +
       (mini ? "" : esc(b.title)) + "</div>";
     var src = b.cover || (b.isbn ? "https://covers.openlibrary.org/b/isbn/" + b.isbn + "-M.jpg?default=false" : "") || cachedCover(b.title, b.author);
@@ -323,6 +324,7 @@
     var mark = document.querySelector(".brand-mark");
     var logo = new Image(); logo.className = "brand-logo"; logo.alt = C.orgName || ""; logo.src = C.logo;
     mark.replaceWith(logo);
+    document.getElementById("brand-org").textContent = "Books for families, birth to 3rd grade";
   }
   initAnalytics();
 

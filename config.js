@@ -17,7 +17,7 @@ window.RR_CONFIG = {
   gaMeasurementId: "",
 
   // Logo shown in the header, e.g. "assets/logo.png". Leave blank for the RR badge.
-  logo: "",
+  logo: "assets/logo.jpg",
 
   // Text shown in the app.
   siteTitle: "Recommended Reads",
@@ -27,7 +27,7 @@ window.RR_CONFIG = {
 
   // Welcome section at the top of the home page.
   welcome: {
-    eyebrow: "Recommended Reads",
+    eyebrow: "For Hobbs families",
     title: "Find the right book for every moment",
     text: "Starting school, making friends, big feelings, family traditions: childhood is full of moments a good book can help with. Recommended Reads helps Hobbs families find books for children from birth to 3rd grade, borrow them free, and turn reading time into real conversations.",
     // Optional photo, e.g. "assets/welcome.jpg". Leave blank to show the book illustration.

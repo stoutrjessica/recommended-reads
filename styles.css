@@ -1,17 +1,27 @@
 /* Brand colors: swap these for the designer's palette. */
 :root {
-  --brand: #1f4e79;
+  /* HCGLR brand guide: primary #968FC1 lavender, #F8BA16 gold, #000000 black;
+     secondary #44439B indigo, #A0DBE9 light blue. Headings: DIN Engschrift
+     (web stand-in: Barlow Condensed). Body: Arial. */
+  --lavender: #968fc1;
+  --lavender-tint: #efedf7;
+  --gold: #f8ba16;
+  --indigo: #44439b;
+  --sky: #a0dbe9;
+  --sky-tint: #e9f6fa;
+  --brand: #44439b;
   --brand-ink: #ffffff;
-  --accent: #e8743b;
-  --accent-ink: #ffffff;
-  --free: #2e7d32;
-  --bg: #fbf8f3;
+  --accent: #f8ba16;
+  --accent-ink: #000000;
+  --free: #44439b;
+  --bg: #ffffff;
   --card: #ffffff;
-  --ink: #1d232a;
-  --muted: #5b6570;
-  --line: #e4ded4;
-  --radius: 14px;
-  --font: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --ink: #000000;
+  --muted: #4a4a5a;
+  --line: #dcd9ec;
+  --radius: 4px;
+  --font: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --display: "Barlow Condensed", "DIN Condensed", "Arial Narrow", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -125,3 +135,42 @@ main { padding: 20px 16px 48px; outline: none; }
 .welcome { margin-top: 8px; }
 @media (max-width: 759px) { .welcome-media { display: none; } .welcome h1 { font-size: 1.45rem; } }
 .brand-logo { height: 48px; width: auto; background: #fff; border-radius: 10px; padding: 4px; }
+
+
+/* ---------- Brand layer ---------- */
+h1, h2, h3, .brand-title, .btn, .chip, .eyebrow, .step-n, .count, .theme-tag, .back, .filter-label { font-family: var(--display); }
+h1, h2, h3 { font-weight: 700; letter-spacing: .01em; }
+.site-header { background: #fff; color: #000; border-bottom: 6px solid var(--gold); padding: 10px 0; }
+.brand-logo { height: 64px; padding: 0; border-radius: 0; background: none; }
+.brand-title { font-size: 1.7rem; text-transform: uppercase; letter-spacing: .02em; }
+.brand-org { font-size: .85rem; color: #333; opacity: 1; }
+.welcome { background: var(--lavender); border: 3px solid #000; border-radius: 0; color: #000; }
+.welcome h1 { color: #000; text-transform: uppercase; font-size: 2rem; }
+.welcome p { color: #000; }
+.eyebrow { display: inline-block; background: var(--gold); color: #000; padding: 3px 10px; font-size: .95rem; }
+.step-n { background: var(--gold); color: #000; border: 2px solid #000; }
+.welcome-art .b1 { fill: var(--indigo); } .welcome-art .b2 { fill: var(--gold); }
+.welcome-art .b3 { fill: #000; } .welcome-art .b4 { fill: var(--sky); }
+.browse-title, .theme h2 { text-transform: uppercase; font-size: 1.5rem; }
+.theme h2 { border-left: 8px solid var(--gold); padding-left: 10px; }
+.list-card, .book { border: 2px solid var(--line); border-radius: var(--radius); }
+.list-card:hover { border-color: var(--indigo); }
+.list-card h3 { font-size: 1.3rem; }
+.book h3 { font-size: 1.35rem; }
+.count, .theme-tag, .back { color: var(--indigo); font-size: 1rem; }
+.chip { font-size: 1.05rem; border-radius: 0; border-color: #000; }
+.chip[aria-pressed="true"] { background: #000; border-color: #000; color: #fff; }
+.search input { border-radius: 0; border: 2px solid #000; }
+.search input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px var(--sky); }
+.tag { background: var(--sky-tint); color: #000; border-radius: 0; }
+.tag.myon { background: #fff3cf; color: #000; }
+.talk { background: var(--lavender-tint); border-radius: 0; }
+.pick { border-left-color: var(--gold); }
+.btn { border-radius: 0; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .03em; }
+.btn-free { background: var(--indigo); }
+.btn-buy { border: 2px solid #000; }
+.list-head h1 { text-transform: uppercase; font-size: 2rem; }
+.site-footer { background: #000; color: #fff; border-top: 6px solid var(--lavender); }
+.site-footer a { color: var(--gold); }
+:focus-visible { outline-color: var(--indigo); }
+@media (max-width: 759px) { .welcome h1 { font-size: 1.7rem; } .brand-logo { height: 52px; } .brand-title { font-size: 1.35rem; } }

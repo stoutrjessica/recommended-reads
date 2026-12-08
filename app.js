@@ -123,12 +123,48 @@
 
   function coverHTML(b, cls) {
     var color = COVER_COLORS[hash(b.title) % COVER_COLORS.length];
-    var fallback = '<div class="' + (cls === "mini" ? "mini" : "cover-fallback") + '" style="background:' + color + '" aria-hidden="true">' +
-      (cls === "mini" ? "" : esc(b.title)) + "</div>";
-    var src = b.cover || (b.isbn ? "https://covers.openlibrary.org/b/isbn/" + b.isbn + "-M.jpg?default=false" : "");
+    var mini = cls === "mini";
+    var fallback = '<div class="' + (mini ? "mini" : "cover-fallback") + '" style="background:' + color + '" aria-hidden="true"' +
+      ' data-lookup-title="' + esc(b.title) + '" data-lookup-author="' + esc(b.author) + '" data-cls="' + (mini ? "mini" : "cover") + '">' +
+      (mini ? "" : esc(b.title)) + "</div>";
+    var src = b.cover || (b.isbn ? "https://covers.openlibrary.org/b/isbn/" + b.isbn + "-M.jpg?default=false" : "") || cachedCover(b.title, b.author);
     if (!src) return fallback;
     return '<img class="' + (cls || "cover") + '" src="' + esc(src) + '" alt="" loading="lazy" ' +
       'onerror="this.outerHTML=this.dataset.fb" data-fb="' + esc(fallback) + '">';
+  }
+
+  // Cover lookup for books with no cover link or ISBN: ask Open Library by title + author,
+  // and remember the answer in this browser so each book is only looked up once.
+  function coverKey(t, a) { return "rr-cover:" + (t + "|" + a).toLowerCase(); }
+  function cachedCover(t, a) {
+    try { var v = localStorage.getItem(coverKey(t, a)); return v && v !== "none" ? v : ""; } catch (e) { return ""; }
+  }
+  var pendingLookups = {};
+  function lookupCover(t, a) {
+    var key = coverKey(t, a);
+    try { if (localStorage.getItem(key)) return Promise.resolve(cachedCover(t, a)); } catch (e) {}
+    if (pendingLookups[key]) return pendingLookups[key];
+    var url = "https://openlibrary.org/search.json?limit=1&fields=cover_i&title=" + encodeURIComponent(t) +
+      (a ? "&author=" + encodeURIComponent(a) : "");
+    pendingLookups[key] = fetch(url).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+      var id = j.docs && j.docs[0] && j.docs[0].cover_i;
+      var src = id ? "https://covers.openlibrary.org/b/id/" + id + "-M.jpg" : "";
+      try { localStorage.setItem(key, src || "none"); } catch (e) {}
+      return src;
+    }).catch(function () { return ""; });
+    return pendingLookups[key];
+  }
+  function hydrateCovers(root) {
+    root.querySelectorAll("[data-lookup-title]").forEach(function (el) {
+      var t = el.getAttribute("data-lookup-title"), a = el.getAttribute("data-lookup-author");
+      lookupCover(t, a).then(function (src) {
+        if (!src || !el.isConnected) return;
+        var img = new Image();
+        img.className = el.getAttribute("data-cls"); img.alt = ""; img.loading = "lazy";
+        img.onload = function () { if (el.isConnected) el.replaceWith(img); };
+        img.src = src;
+      });
+    });
   }
 
   function chipRow(label, values, current, key) {
@@ -165,10 +201,26 @@
       "</div></article>";
   }
 
+  function welcomeHTML() {
+    var w = C.welcome || {};
+    var art = w.image ? '<img class="welcome-img" src="' + esc(w.image) + '" alt="' + esc(w.imageAlt || "") + '">' :
+      '<svg class="welcome-art" viewBox="0 0 220 160" aria-hidden="true">' +
+      '<rect x="20" y="122" width="180" height="22" rx="4" class="b1"/><rect x="34" y="98" width="150" height="24" rx="4" class="b2"/>' +
+      '<rect x="26" y="76" width="164" height="22" rx="4" class="b3"/><rect x="58" y="22" width="22" height="54" rx="3" class="b4"/>' +
+      '<rect x="84" y="30" width="20" height="46" rx="3" class="b1"/><rect x="108" y="16" width="24" height="60" rx="3" class="b2"/>' +
+      '<rect x="138" y="34" width="18" height="42" rx="3" class="b3" transform="rotate(12 147 55)"/></svg>';
+    var steps = (w.steps || []).map(function (st, i) {
+      return '<li><span class="step-n">' + (i + 1) + "</span><span><strong>" + esc(st.title) + "</strong> " + esc(st.text) + "</span></li>";
+    }).join("");
+    return '<section class="welcome"><div class="welcome-copy">' + (w.eyebrow ? '<p class="eyebrow">' + esc(w.eyebrow) + "</p>" : "") +
+      "<h1>" + esc(w.title || C.siteTitle) + "</h1><p>" + esc(w.text || C.tagline) + "</p>" +
+      (steps ? '<ol class="steps">' + steps + "</ol>" : "") + "</div>" + '<div class="welcome-media">' + art + "</div></section>";
+  }
+
   function renderHome(view) {
     var pool = visibleBooks();
     var filtering = state.age || state.lang || state.q;
-    var html = '<section class="hero"><h1>Find the right book for every moment</h1><p>' + esc(C.tagline) + "</p></section>" + filtersHTML();
+    var html = welcomeHTML() + '<h2 class="browse-title" id="browse">Browse the lists</h2>' + filtersHTML();
     if (filtering) {
       html += '<p class="count" aria-live="polite">' + pool.length + (pool.length === 1 ? " book" : " books") + "</p>";
       html += pool.length ? '<div class="book-grid">' + pool.map(bookHTML).join("") + "</div>"
@@ -242,6 +294,7 @@
     if (parts[0] === "list" && parts[1]) renderList(view, decodeURIComponent(parts[1]));
     else if (parts[0] === "book" && parts[1]) renderBook(view, decodeURIComponent(parts[1]));
     else renderHome(view);
+    hydrateCovers(view);
   }
 
   function onRoute() {
@@ -266,6 +319,11 @@
   if (/[?&]embed=1/.test(location.search)) document.body.classList.add("embed");
   document.getElementById("brand-title").textContent = C.siteTitle || "Recommended Reads";
   document.getElementById("brand-org").textContent = C.orgName || "";
+  if (C.logo) {
+    var mark = document.querySelector(".brand-mark");
+    var logo = new Image(); logo.className = "brand-logo"; logo.alt = C.orgName || ""; logo.src = C.logo;
+    mark.replaceWith(logo);
+  }
   initAnalytics();
 
   Promise.all([load(C.booksCsvUrl, "data/books.csv"), load(C.listsCsvUrl, "data/lists.csv")]).then(function (res) {

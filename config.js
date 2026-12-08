@@ -16,9 +16,27 @@ window.RR_CONFIG = {
   // Google Analytics 4 measurement ID, e.g. "G-ABC123XYZ". Leave blank to turn analytics off.
   gaMeasurementId: "",
 
+  // Logo shown in the header, e.g. "assets/logo.png". Leave blank for the RR badge.
+  logo: "",
+
   // Text shown in the app.
   siteTitle: "Recommended Reads",
   orgName: "Hobbs Campaign for Grade-Level Reading",
   orgUrl: "https://hobbscampaignforgradelevelreading.com/",
   tagline: "Books for every moment of childhood, from birth to 3rd grade.",
+
+  // Welcome section at the top of the home page.
+  welcome: {
+    eyebrow: "Recommended Reads",
+    title: "Find the right book for every moment",
+    text: "Starting school, making friends, big feelings, family traditions: childhood is full of moments a good book can help with. Recommended Reads helps Hobbs families find books for children from birth to 3rd grade, borrow them free, and turn reading time into real conversations.",
+    // Optional photo, e.g. "assets/welcome.jpg". Leave blank to show the book illustration.
+    image: "",
+    imageAlt: "",
+    steps: [
+      { title: "Find", text: "Pick a topic or your child's age." },
+      { title: "Borrow free", text: "Every book links to Hobbs Public Library." },
+      { title: "Talk about it", text: "Use our questions to keep the conversation going." }
+    ]
+  },
 };

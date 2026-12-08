@@ -36,8 +36,8 @@ main { padding: 20px 16px 48px; outline: none; }
 .loading, .error { color: var(--muted); }
 
 /* Hero + search */
-.hero h1 { font-size: 1.6rem; line-height: 1.2; margin: 4px 0 6px; }
-.hero p { margin: 0 0 16px; color: var(--muted); }
+
+
 .search { display: flex; gap: 8px; margin-bottom: 12px; }
 .search input { flex: 1; min-width: 0; font: inherit; padding: 12px 14px; border: 2px solid var(--line); border-radius: 999px; background: #fff; }
 .search input:focus { border-color: var(--brand); outline: none; }
@@ -98,8 +98,30 @@ main { padding: 20px 16px 48px; outline: none; }
 @media (min-width: 680px) {
   .list-grid { grid-template-columns: 1fr 1fr; }
   .book-grid { grid-template-columns: 1fr 1fr; }
-  .hero h1 { font-size: 2rem; }
+
 }
 @media (min-width: 1000px) {
   .list-grid { grid-template-columns: 1fr 1fr 1fr; }
 }
+
+/* Welcome section */
+.welcome { display: grid; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin: 4px 0 24px; overflow: hidden; }
+.eyebrow { margin: 0; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.welcome h1 { font-size: 1.6rem; line-height: 1.2; margin: 4px 0 8px; color: var(--brand); }
+.welcome p { margin: 0 0 12px; }
+.steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.steps li { display: flex; gap: 10px; align-items: flex-start; }
+.step-n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; font-weight: 800; font-size: .9rem; }
+.welcome-media { display: grid; place-items: center; }
+.welcome-img { width: 100%; height: 100%; max-height: 280px; object-fit: cover; border-radius: 14px; }
+.welcome-art { width: 70%; max-width: 260px; }
+.welcome-art .b1 { fill: var(--brand); } .welcome-art .b2 { fill: var(--accent); }
+.welcome-art .b3 { fill: var(--free); } .welcome-art .b4 { fill: #f2c14e; }
+.browse-title { font-size: 1.2rem; margin: 0 0 10px; }
+@media (min-width: 760px) {
+  .welcome { grid-template-columns: 1.4fr 1fr; padding: 28px; align-items: center; }
+  .welcome h1 { font-size: 2.1rem; }
+}
+.welcome { margin-top: 8px; }
+@media (max-width: 759px) { .welcome-media { display: none; } .welcome h1 { font-size: 1.45rem; } }
+.brand-logo { height: 48px; width: auto; background: #fff; border-radius: 10px; padding: 4px; }

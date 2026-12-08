@@ -174,3 +174,10 @@ h1, h2, h3 { font-weight: 700; letter-spacing: .01em; }
 .site-footer a { color: var(--gold); }
 :focus-visible { outline-color: var(--indigo); }
 @media (max-width: 759px) { .welcome h1 { font-size: 1.7rem; } .brand-logo { height: 52px; } .brand-title { font-size: 1.35rem; } }
+.welcome-photo { margin: 0; width: 100%; position: relative; }
+.welcome-photo .welcome-img { border: 3px solid #000; border-radius: 0; max-height: 340px; aspect-ratio: 4 / 3; }
+.credit { display: block; font-size: .72rem; color: #000; margin-top: 4px; text-align: right; }
+@media (max-width: 759px) {
+  .welcome-media.has-photo { display: block; order: -1; }
+  .welcome-photo .welcome-img { aspect-ratio: 16 / 9; max-height: 220px; }
+}

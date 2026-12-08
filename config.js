@@ -30,9 +30,13 @@ window.RR_CONFIG = {
     eyebrow: "For Hobbs families",
     title: "Find the right book for every moment",
     text: "Starting school, making friends, big feelings, family traditions: childhood is full of moments a good book can help with. Recommended Reads helps Hobbs families find books for children from birth to 3rd grade, borrow them free, and turn reading time into real conversations.",
-    // Optional photo, e.g. "assets/welcome.jpg". Leave blank to show the book illustration.
-    image: "",
-    imageAlt: "",
+    // Photo: a web link or a file in /assets (e.g. "assets/welcome.jpg"). Leave blank to show the book illustration.
+    // Current photo: Vitaly Gariev on Unsplash, free under the Unsplash License
+    // https://unsplash.com/photos/mother-and-daughter-reading-a-book-together-on-couch-Ok4b3oDvcvM
+    image: "https://images.unsplash.com/photo-1758598738003-3c2ea5c8b166?fm=jpg&q=70&w=1200&auto=format&fit=crop",
+    imageAlt: "A mother reads a picture book with her young daughter on the couch",
+    imageCredit: "Photo: Vitaly Gariev / Unsplash",
+    imageCreditUrl: "https://unsplash.com/photos/mother-and-daughter-reading-a-book-together-on-couch-Ok4b3oDvcvM",
     steps: [
       { title: "Find", text: "Pick a topic or your child's age." },
       { title: "Borrow free", text: "Every book links to Hobbs Public Library." },

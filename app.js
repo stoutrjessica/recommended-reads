@@ -204,7 +204,8 @@
 
   function welcomeHTML() {
     var w = C.welcome || {};
-    var art = w.image ? '<img class="welcome-img" src="' + esc(w.image) + '" alt="' + esc(w.imageAlt || "") + '">' :
+    var credit = w.imageCredit ? '<a class="credit" href="' + esc(safeUrl(w.imageCreditUrl) || "#") + '" target="_blank" rel="noopener">' + esc(w.imageCredit) + "</a>" : "";
+    var art = w.image ? '<figure class="welcome-photo"><img class="welcome-img" src="' + esc(w.image) + '" alt="' + esc(w.imageAlt || "") + '">' + credit + "</figure>" :
       '<svg class="welcome-art" viewBox="0 0 220 160" aria-hidden="true">' +
       '<rect x="20" y="122" width="180" height="22" rx="4" class="b1"/><rect x="34" y="98" width="150" height="24" rx="4" class="b2"/>' +
       '<rect x="26" y="76" width="164" height="22" rx="4" class="b3"/><rect x="58" y="22" width="22" height="54" rx="3" class="b4"/>' +
@@ -215,7 +216,7 @@
     }).join("");
     return '<section class="welcome"><div class="welcome-copy">' + (w.eyebrow ? '<p class="eyebrow">' + esc(w.eyebrow) + "</p>" : "") +
       "<h1>" + esc(w.title || C.siteTitle) + "</h1><p>" + esc(w.text || C.tagline) + "</p>" +
-      (steps ? '<ol class="steps">' + steps + "</ol>" : "") + "</div>" + '<div class="welcome-media">' + art + "</div></section>";
+      (steps ? '<ol class="steps">' + steps + "</ol>" : "") + "</div>" + '<div class="welcome-media' + (w.image ? " has-photo" : "") + '">' + art + "</div></section>";
   }
 
   function renderHome(view) {

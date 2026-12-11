@@ -88,7 +88,7 @@ def main():
             text(f.get("ISBN")), text(f.get("Age bands")), text(f.get("Language")),
             primary, text(primary_fields.get("List name")), text(primary_fields.get("Theme")), ", ".join(also),
             text(f.get("Parent summary")), text(f.get("Talk about it")), text(f.get("Library link (override)")),
-            text(f.get("MyOn?")), text(f.get("Cover image link")), status, text(f.get("Picked by")),
+            "Yes" if text(f.get("MyOn?")) else "", text(f.get("Cover image link")), status, text(f.get("Picked by")),
             text(f.get("Pick quote")), text(f.get("Amazon link")),
         ])
     book_rows.sort(key=lambda r: r[0])

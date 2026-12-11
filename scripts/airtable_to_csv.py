@@ -84,7 +84,7 @@ def main():
             if status.lower() == "published":
                 c[1] += 1
         book_rows.append([
-            text(f.get("Book ID")), text(f.get("Title")), text(f.get("Author")), text(f.get("Illustrator")),
+            text(f.get("Book ID")) or rec["id"], text(f.get("Title")), text(f.get("Author")), text(f.get("Illustrator")),
             text(f.get("ISBN")), text(f.get("Age bands")), text(f.get("Language")),
             primary, text(primary_fields.get("List name")), text(primary_fields.get("Theme")), ", ".join(also),
             text(f.get("Parent summary")), text(f.get("Talk about it")), text(f.get("Library link (override)")),

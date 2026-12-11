@@ -6,7 +6,7 @@ repository secrets:
   AIRTABLE_BASE_ID  the base ID, which starts with "app" (from the base's URL)
 
 Only the fields the app shows are written, and only books whose Status is
-Approved or Published. Emails, reasons, review notes and internal notes stay in Airtable.
+Approved or Published. A cover is copied only when Cover status is Approved. Emails, reasons, review notes and internal notes stay in Airtable.
 Uses only the Python standard library.
 """
 import csv
@@ -88,7 +88,8 @@ def main():
             text(f.get("ISBN")), text(f.get("Age bands")), text(f.get("Language")),
             primary, text(primary_fields.get("List name")), text(primary_fields.get("Theme")), ", ".join(also),
             text(f.get("Parent summary")), text(f.get("Talk about it")), text(f.get("Library link (override)")),
-            "Yes" if text(f.get("MyOn?")) else "", text(f.get("Cover image link")), status, text(f.get("Picked by")),
+            "Yes" if text(f.get("MyOn?")) else "",
+            text(f.get("Cover image link")) if text(f.get("Cover status")).lower() == "approved" else "", status, text(f.get("Picked by")),
             text(f.get("Pick quote")), text(f.get("Amazon link")),
         ])
     book_rows.sort(key=lambda r: r[0])

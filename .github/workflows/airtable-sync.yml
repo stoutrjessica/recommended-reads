@@ -21,6 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Suggest covers in Airtable
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
+        run: python scripts/suggest_covers.py
       - name: Copy Airtable into data/
         env:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}

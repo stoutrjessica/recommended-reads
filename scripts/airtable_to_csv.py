@@ -13,6 +13,7 @@ import csv
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -23,6 +24,26 @@ LISTS_TABLE = os.environ.get("AIRTABLE_LISTS_TABLE", "Lists")
 EXPORT_STATUSES = {"approved", "published"}
 COMMUNITY_PICKS_ID = "L00"
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+
+
+HINTS = {
+    401: "Airtable didn't accept the token. Check the AIRTABLE_TOKEN secret: paste the whole token again, with no spaces.",
+    403: "The token can't reach this base. Check three things: the AIRTABLE_BASE_ID secret is only the part starting with app; the token has the scopes data.records:read and data.records:write; and the Recommended Reads base is added under the token's Access.",
+    404: "Airtable couldn't find the base or table. Check the AIRTABLE_BASE_ID secret is only the part starting with app (like appXXXXXXXXXXXXXX), and the table is named exactly Books or Lists.",
+    422: "Airtable rejected the data, usually because a field name doesn't match. Check the field names in the setup guide.",
+}
+
+
+def fail(err, what):
+    detail = ""
+    try:
+        detail = err.read().decode("utf-8", "replace")[:500]
+    except Exception:
+        pass
+    hint = HINTS.get(getattr(err, "code", 0), "")
+    # ::error:: lines show up as a readable message on the run's summary page.
+    print("::error::%s failed (HTTP %s). %s Airtable said: %s" % (what, getattr(err, "code", "?"), hint, detail))
+    sys.exit(1)
 
 
 def fetch_all(table):
@@ -57,7 +78,7 @@ def text(value):
 
 def main():
     if not TOKEN or not BASE:
-        sys.exit("AIRTABLE_TOKEN and AIRTABLE_BASE_ID must be set as repository secrets.")
+        sys.exit("::error::The AIRTABLE_TOKEN and AIRTABLE_BASE_ID repository secrets are missing or empty.")
 
     lists = fetch_all(LISTS_TABLE)
     books = fetch_all(BOOKS_TABLE)
@@ -125,4 +146,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except urllib.error.HTTPError as e:
+        fail(e, "Talking to Airtable")

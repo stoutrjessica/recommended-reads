@@ -13,7 +13,19 @@ The app reads its books and lists straight from the HCGLR tracking sheet in Goog
 | `data/books.csv`, `data/lists.csv` | Sample data used until the sheet links are added to `config.js`. |
 | `embed.html` | Code your designer pastes into a WordPress page. |
 
-## Connect the Google Sheet
+## Connect Airtable (replaces the Google Sheet)
+
+The books and lists now live in the HCGLR Airtable base. A GitHub job copies them into `data/books.csv` and `data/lists.csv` every 6 hours, and the app reads those files. Leave `booksCsvUrl` and `listsCsvUrl` in `config.js` blank.
+
+One-time setup:
+
+1. In Airtable, open **Builder hub > Personal access tokens > Create token**. Name it "Recommended Reads app", add the scopes **data.records:read** and **data.records:write**, add the Recommended Reads base, and copy the token.
+2. In GitHub, open this project's **Settings > Secrets and variables > Actions > New repository secret**. Add `AIRTABLE_TOKEN` (the token) and `AIRTABLE_BASE_ID` (the part of the base's web address that starts with `app`).
+3. Open the **Actions** tab, choose **Copy books from Airtable**, and click **Run workflow**. This is also the "Publish now" button whenever you want a change to show right away.
+
+Only books with Status Approved or Published are copied, and only the fields the app shows. Emails, reasons, review notes and internal notes stay in Airtable.
+
+## Connect the Google Sheet (old setup)
 
 1. In the tracking sheet, open **File > Share > Publish to web**.
 2. Choose the **App Feed** tab and **Comma-separated values (.csv)**, then click **Publish** and copy the link.
@@ -27,7 +39,7 @@ Only publish **App Feed** and **Lists**. App Feed leaves out internal notes, and
 - Only books whose Status is in `showStatuses` (in `config.js`). Before launch this is `Approved` and `Published` so you can preview. At launch, change it to `["Published"]`.
 - A list appears once it has at least one book.
 - The **Borrow free** link uses the sheet's Library Link. If that's blank, it searches the ELIN catalog by ISBN, or by title and author.
-- Covers come from the sheet's Cover image link, or from Open Library by ISBN, with a colored placeholder if neither is available.
+- Covers: the copy job suggests a cover from Open Library for each new book in Airtable (Cover status = Suggested). The app shows a cover only after someone sets Cover status to Approved; until then it shows a colored placeholder.
 
 ## Put it online (GitHub Pages, free)
 

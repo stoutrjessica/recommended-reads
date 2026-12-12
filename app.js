@@ -126,46 +126,13 @@
     var color = COVER_COLORS[hash(b.title) % COVER_COLORS.length];
     var mini = cls === "mini";
     var fallback = '<div class="' + (mini ? "mini" : "cover-fallback") + '" style="background:' + color + ';color:' + COVER_INK[color] + '" aria-hidden="true"' +
-      ' data-lookup-title="' + esc(b.title) + '" data-lookup-author="' + esc(b.author) + '" data-cls="' + (mini ? "mini" : "cover") + '">' +
+      ' data-cls="' + (mini ? "mini" : "cover") + '">' +
       (mini ? "" : esc(b.title)) + "</div>";
-    var src = b.cover || (b.isbn ? "https://covers.openlibrary.org/b/isbn/" + b.isbn + "-M.jpg?default=false" : "") || cachedCover(b.title, b.author);
+    // Only covers approved in Airtable are shown (the copy job leaves unapproved ones blank).
+    var src = b.cover;
     if (!src) return fallback;
     return '<img class="' + (cls || "cover") + '" src="' + esc(src) + '" alt="" loading="lazy" ' +
       'onerror="this.outerHTML=this.dataset.fb" data-fb="' + esc(fallback) + '">';
-  }
-
-  // Cover lookup for books with no cover link or ISBN: ask Open Library by title + author,
-  // and remember the answer in this browser so each book is only looked up once.
-  function coverKey(t, a) { return "rr-cover:" + (t + "|" + a).toLowerCase(); }
-  function cachedCover(t, a) {
-    try { var v = localStorage.getItem(coverKey(t, a)); return v && v !== "none" ? v : ""; } catch (e) { return ""; }
-  }
-  var pendingLookups = {};
-  function lookupCover(t, a) {
-    var key = coverKey(t, a);
-    try { if (localStorage.getItem(key)) return Promise.resolve(cachedCover(t, a)); } catch (e) {}
-    if (pendingLookups[key]) return pendingLookups[key];
-    var url = "https://openlibrary.org/search.json?limit=1&fields=cover_i&title=" + encodeURIComponent(t) +
-      (a ? "&author=" + encodeURIComponent(a) : "");
-    pendingLookups[key] = fetch(url).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
-      var id = j.docs && j.docs[0] && j.docs[0].cover_i;
-      var src = id ? "https://covers.openlibrary.org/b/id/" + id + "-M.jpg" : "";
-      try { localStorage.setItem(key, src || "none"); } catch (e) {}
-      return src;
-    }).catch(function () { return ""; });
-    return pendingLookups[key];
-  }
-  function hydrateCovers(root) {
-    root.querySelectorAll("[data-lookup-title]").forEach(function (el) {
-      var t = el.getAttribute("data-lookup-title"), a = el.getAttribute("data-lookup-author");
-      lookupCover(t, a).then(function (src) {
-        if (!src || !el.isConnected) return;
-        var img = new Image();
-        img.className = el.getAttribute("data-cls"); img.alt = ""; img.loading = "lazy";
-        img.onload = function () { if (el.isConnected) el.replaceWith(img); };
-        img.src = src;
-      });
-    });
   }
 
   function chipRow(label, values, current, key) {
@@ -296,7 +263,6 @@
     if (parts[0] === "list" && parts[1]) renderList(view, decodeURIComponent(parts[1]));
     else if (parts[0] === "book" && parts[1]) renderBook(view, decodeURIComponent(parts[1]));
     else renderHome(view);
-    hydrateCovers(view);
   }
 
   function onRoute() {
